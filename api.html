@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>API التحقق - Bayan Salary</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .verify-container {
+      max-width: 500px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: right;
+    }
+    .dark-mode .verify-container {
+      background: #2c2c2c;
+    }
+    .verify-container h2 {
+      color: #003366;
+      margin-bottom: 1rem;
+    }
+    .dark-mode .verify-container h2 {
+      color: #4fc3f7;
+    }
+    .verify-container p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    .verify-container label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      font-weight: 600;
+    }
+    .verify-container input {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: 'Cairo', sans-serif;
+      margin-bottom: 1rem;
+    }
+    .dark-mode .verify-container input {
+      background: #333;
+      color: #fff;
+      border-color: #555;
+    }
+    .verify-container .btn-submit {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: #003366;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    .verify-container .btn-submit:hover {
+      background-color: #002b54;
+    }
+    .btn-back {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: #6c757d;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    .btn-back:hover {
+      background: #5a6268;
+    }
+    .dark-mode .btn-back {
+      background: #495057;
+    }
+  </style>
+</head>
+<body>
+  <div class="verify-container">
+    <h2>تأكيد التحويل</h2>
+    <p>تم إرسال رمز تحقق إلى رقم جوالك المسجل.</p>
+    
+    <form onsubmit="event.preventDefault(); alert('تم تأكيد التحويل بنجاح!'); window.history.back();">
+      <label>رقم الجوال:</label>
+      <input type="tel" value="+966551764832" dir="ltr" readonly>
+
+      <label>كود التحقق (OTP):</label>
+      <input type="text" placeholder="أدخل الكود المكون من 6 أرقام" maxlength="6" required autofocus>
+
+      <button type="submit" class="btn-submit">إرسال الرمز</button>
+    </form>
+
+    <a href="index.html" class="btn-back">عودة إلى الصفحة الرئيسية</a>
+  </div>
+
+  <script>
+    if (document.body.classList.contains('dark-mode')) {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>
